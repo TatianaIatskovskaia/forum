@@ -10,15 +10,15 @@ import {
 
 const router = Router();
 
-router.post("/forum/post/:user", addPost);
-router.get("/forum/post/:postId", findPostById);
-router.patch("/forum/post/:postId/like", addLike);
-router.get("/forum/posts/author/:user", findPostByAuthor);
-router.patch("/forum/post/:postId/comment/:commenter", addComment);
-router.delete("/forum/post/:postId", deletePost);
-router.get("forum/posts/tags", findPostsByTags);
-router.get("/forum/posts/period", findPostByPeriod);
-router.patch("/forum/post/:postId", updatePost);
+router.post("/post/:user", addPost);
+router.get("/post/:id", findPostById);
+router.patch("/post/:id/like", addLike);
+router.get("/posts/author/:user", findPostByAuthor);
+router.patch("/post/:id/comment/:commenter", addComment);
+router.delete("/post/:id", deletePost);
+router.get("/posts/tags", findPostsByTags);
+router.get("/posts/period", findPostByPeriod);
+router.patch("/post/:id", updatePost);
 
 export default router;
 

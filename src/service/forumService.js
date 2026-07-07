@@ -1,35 +1,35 @@
-export const addPost = (author, content) => {
+export const addPost = async (author, data) => {
     // TODO
 };
 
-export const findPostById = (id) => {
+export const findPostById = async (id) => {
     // TODO
 };
 
-export const addLike = (id) => {
+export const addLike = async (id) => {
     // TODO
 };
 
-export const findPostByAuthor = (author) => {
+export const findPostByAuthor = async (author) => {
     // TODO
 };
 
-export const addComment = (id, author, message) => {
+export const addComment = async (id, commenter, message) => {
     // TODO
 };
 
-export const deletePost = (id) => {
+export const deletePost = async (id) => {
     // TODO
 };
 
-export const findPostsByTags = (tags) => {
+export const findPostsByTags = async (tagsString) => {
     // TODO
 };
 
-export const findPostByPeriod = (startDate, endDate) => {
+export const findPostByPeriod = async (startDate, endDate) => {
     // TODO
 };
 
-export const updatePost = (id, data) => {
+export const updatePost = async (id, data) => {
     // TODO
 }
