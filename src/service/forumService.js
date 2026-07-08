@@ -1,10 +1,11 @@
+import * as postRepository from '../repository/postRepository.js';
+
 export const addPost = async (author, data) => {
-    // TODO
+    const tags = [...new Set(data.tags)];
+    return await postRepository.createPost({author, ...data, tags});
 };
 
-export const findPostById = async (id) => {
-    // TODO
-};
+export const findPostById = async id => await postRepository.findPostById(id);
 
 export const addLike = async (id) => {
     // TODO
@@ -18,9 +19,7 @@ export const addComment = async (id, commenter, message) => {
     // TODO
 };
 
-export const deletePost = async (id) => {
-    // TODO
-};
+export const deletePost =  async id => await postRepository.deletePostById(id);
 
 export const findPostsByTags = async (tagsString) => {
     // TODO

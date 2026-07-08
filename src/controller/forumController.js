@@ -1,7 +1,7 @@
 import * as service from '../service/forumService.js'
 
 export const addPost = async (req, res) => {
-    const post = await service.addPost(req.body, req.params.user);
+    const post = await service.addPost(req.params.user, req.body);
     if (post) return res.status(201).json(post);
 }
 
