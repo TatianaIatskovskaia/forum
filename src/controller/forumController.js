@@ -65,12 +65,9 @@ export const findPostsByTags = async (req, res) => {
     }
 };
 
-export const findPostByPeriod = async (req, res) => {
-    const {startDate, endDate} = req.query;
-    const posts = await service.findPostByPeriod(startDate, endDate);
-    if (posts) {
-        return res.status(200).json(posts);
-    }
+export const findPostsByPeriod = async (req, res) => {
+    const {dateFrom, dateTo} = req.query;
+    return res.json(await service.findPostsByPeriod(dateFrom, dateTo));
 };
 
 export const updatePost = async (req, res) => {

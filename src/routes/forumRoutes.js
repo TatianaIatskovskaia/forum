@@ -5,7 +5,7 @@ import {
     addPost,
     deletePost,
     findPostByAuthor,
-    findPostById, findPostByPeriod, findPostsByTags, updatePost
+    findPostById, findPostsByPeriod, findPostsByTags, updatePost
 } from "../controller/forumController.js";
 
 const router = Router();
@@ -17,7 +17,7 @@ router.get("/posts/author/:user", findPostByAuthor);
 router.patch("/post/:id/comment/:commenter", addComment);
 router.delete("/post/:id", deletePost);
 router.get("/posts/tags", findPostsByTags);
-router.get("/posts/period", findPostByPeriod);
+router.get("/posts/period", findPostsByPeriod);
 router.patch("/post/:id", updatePost);
 
 export default router;

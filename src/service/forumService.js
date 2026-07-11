@@ -7,28 +7,25 @@ export const addPost = async (author, data) => {
 
 export const findPostById = async id => await postRepository.findPostById(id);
 
-export const addLike = async (id) => {
-    // TODO
-};
+export const addLike = async id => await postRepository.addLike(id);
 
-export const findPostByAuthor = async (author) => {
-    // TODO
-};
+export const findPostByAuthor = async author => await postRepository.findPostByAuthor(author);
 
 export const addComment = async (id, commenter, message) => {
-    // TODO
+    const comment = {
+        user: commenter,
+        message: message
+    };
+    return await postRepository.addComment(id, comment);
 };
 
 export const deletePost =  async id => await postRepository.deletePostById(id);
 
 export const findPostsByTags = async (tagsString) => {
-    // TODO
+    const tags = tagsString.split(',').map(tag => tag.trim());
+    return await postRepository.findPostsByTags(tags);
 };
 
-export const findPostByPeriod = async (startDate, endDate) => {
-    // TODO
-};
+export const findPostsByPeriod = async (dateFrom, dateTo) => await postRepository.findPostsByPeriod(dateFrom, dateTo);
 
-export const updatePost = async (id, data) => {
-    // TODO
-}
+export const updatePost = async (id, data) => await postRepository.updatePost(id, data);
